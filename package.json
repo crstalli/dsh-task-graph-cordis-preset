@@ -1,0 +1,8 @@
+{
+  "name": "@local/dsh-project-cordis-preset",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cordis-based project preset with TASKS.md task graphs, validated checkpoints, and bounded retries.",
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}
