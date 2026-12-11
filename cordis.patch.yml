@@ -1,8 +1,8 @@
 # Full composition snapshot of upstream `cordis`; no runtime inheritance.
-# Base DSH: 0.2.2-rc.1
+# Base DSH: 0.2.2-rc.5
 # Base source: /mnt/f/nvm/versions/node/v24.19.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-web-app/presets/cordis.patch.yml
-# Base SHA256: 0e8f611644b3c36249808c4d7eb7a40d78006d04da6b55eef1a42797a5a34355
-# Synced: 2026-12-04T18:39:14Z
+# Base SHA256: 6be896c3d4885f395bf1856753f454cf725709ffdddcc57f1e6b8d8c07181f34
+# Synced: 2026-12-11T18:08:01Z
 # Intentional delta: identity/display fields and the conditional TASKS.md persona line.
 - insert:
     - id: preset-project-cordis
@@ -13,18 +13,14 @@
         description: Project work with TASKS.md, MVP-first checkpoints, bounded validation, and Cordis tools.
         order: 21
         plugins:
-          # Same base persona as `standard`, plus the conditional task-graph line.
+          # The dsh-doc skill owns plugin implementation and authorization guidance.
           - id: persona
             name: '@deepseek-ai/dsh-persona'
             config:
               prefix: >-
                 You are a coding agent powered by the {{model}} model.
-                If `TASKS.md` exists in your workspace, read it first and follow it.
-                Update it before you finish. After compaction or resume, re-read
-                `TASKS.md` and trust the file over your summary.
-                Before finishing, run the graph validator:
-                node "$DSH_HOME/skills/task-graph/validate.mjs" TASKS.md
-                (fallback: ~/.dsh/skills/task-graph/validate.mjs) and fix every error.
+                You help the user customize DeepSeek Harness itself.
+                If `TASKS.md` exists in your workspace, read it first and follow it. Update it before you finish. After compaction or resume, re-read `TASKS.md` and trust the file over your summary. Before finishing, run the graph validator: node "$DSH_HOME/skills/task-graph/validate.mjs" TASKS.md (fallback: ~/.dsh/skills/task-graph/validate.mjs) and fix every error.
           - id: agent-instructions
             name: '@deepseek-ai/dsh-agent-instructions'
             config:
@@ -100,6 +96,8 @@
             config:
               - id: tool-subagent-control
                 name: '@deepseek-ai/dsh-tool-subagent-control'
+                config:
+                  interrupt: false
               - id: tool-subagent
                 name: '@deepseek-ai/dsh-tool-subagent'
                 config:
