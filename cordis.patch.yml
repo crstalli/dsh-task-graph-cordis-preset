@@ -3,7 +3,8 @@
 # Base source: /mnt/f/nvm/versions/node/v24.19.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-web-app/presets/cordis.patch.yml
 # Base SHA256: 6be896c3d4885f395bf1856753f454cf725709ffdddcc57f1e6b8d8c07181f34
 # Synced: 2026-12-11T18:08:01Z
-# Intentional delta: identity/display fields and the conditional TASKS.md persona line.
+# Intentional delta: identity/display fields and the conditional TASKS.md persona line;
+# muse-ember-1.1:free summary route via nvidia (2026-12-16, compaction-basic modelPolicies).
 - insert:
     - id: preset-project-cordis
       name: '@deepseek-ai/dsh-agent-preset'
@@ -80,6 +81,14 @@
             config:
               - id: compaction-basic
                 name: '@deepseek-ai/dsh-compaction-basic'
+                # Intentional delta 2026-12-16: rate-limited openrouter free-pool
+                # summaries route to nvidia (stable key) instead of the 429 pool.
+                config:
+                  modelPolicies:
+                    - provider: openrouter
+                      model: meta/muse-ember-1.1:free
+                      summarizationProvider: nvidia
+                      summarizationModel: nvidia/nemotron-3.5-lightning-30b-a3b
               - id: command-compact
                 name: '@deepseek-ai/dsh-command-compact'
               - id: tool-result-pruner
